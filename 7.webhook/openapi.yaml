@@ -1,0 +1,269 @@
+openapi: 3.0.3
+info:
+  title: Task API
+  description: API для управления задачами (Tasks)
+  version: 1.0.0
+
+servers:
+  - url: http://localhost
+    description: Локальный сервер разработки
+
+paths:
+  /tasks:
+    get:
+      summary: Получить список задач
+      description: Возвращает список задач с возможностью фильтрации и пагинации.
+      tags:
+        - Tasks
+      parameters:
+        - name: status
+          in: query
+          description: Фильтр для статуса задачи.
+          required: false
+          schema:
+            type: string
+            enum: [new, in_progress, done]
+        - name: limit
+          in: query
+          description: Максимальное количество задач в ответе.
+          required: false
+          schema:
+            type: integer
+            format: int32
+            default: 10
+        - name: cursor
+          in: query
+          description: Курсор для пагинации.
+          required: false
+          schema:
+            type: integer
+            format: int64
+      responses:
+        '200':
+          description: Успешный ответ со списком задач.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  tasks:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Task'
+                  next_cursor:
+                    type: integer
+                    format: int64
+                    description: ID для следующей страницы пагинации.
+                    nullable: true
+        '500':
+          description: Внутренняя ошибка сервера.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+    post:
+      summary: Создать новую задачу
+      description: Создает новую задачу. Требует аутентификации.
+      tags:
+        - Tasks
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: Idempotency-Key
+          in: header
+          description: Ключ идемпотентности для предотвращения дублирования запросов.
+          required: false
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                title:
+                  type: string
+                  description: Заголовок задачи.
+                  example: "Сделать домашнее задание"
+                description:
+                  type: string
+                  description: Описание задачи.
+                  example: "Нужно создать openapi.yaml"
+              required:
+                - title
+      responses:
+        '201':
+          description: Задача успешно создана.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Task'
+        '400':
+          description: Некорректный запрос (например, отсутствуют обязательные поля).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Ошибка аутентификации.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: Внутренняя ошибка сервера.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+  /tasks/{id}:
+    get:
+      summary: Получить задачу по ID
+      description: Возвращает одну задачу по её уникальному идентификатору.
+      tags:
+        - Tasks
+      parameters:
+        - name: id
+          in: path
+          description: ID задачи.
+          required: true
+          schema:
+            type: integer
+            format: int64
+      responses:
+        '200':
+          description: Успешный ответ с данными задачи.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Task'
+        '404':
+          description: Задача не найдена.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: Внутренняя ошибка сервера.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+    patch:
+      summary: Обновить задачу
+      description: Частично обновляет данные задачи по её ID. Требует аутентификации.
+      tags:
+        - Tasks
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          description: ID задачи для обновления.
+          required: true
+          schema:
+            type: integer
+            format: int64
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                title:
+                  type: string
+                description:
+                  type: string
+                status:
+                  type: string
+                  enum: [new, in_progress, done]
+      responses:
+        '200':
+          description: Задача успешно обновлена.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Task'
+        '401':
+          description: Ошибка аутентификации.
+        '404':
+          description: Задача не найдена.
+        '500':
+          description: Внутренняя ошибка сервера.
+
+    delete:
+      summary: Удалить задачу
+      description: Удаляет задачу по её ID. Требует аутентификации.
+      tags:
+        - Tasks
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          description: ID задачи для удаления.
+          required: true
+          schema:
+            type: integer
+            format: int64
+      responses:
+        '204':
+          description: Задача успешно удалена.
+        '401':
+          description: Ошибка аутентификации.
+        '404':
+          description: Задача не найдена.
+        '500':
+          description: Внутренняя ошибка сервера.
+
+components:
+  schemas:
+    Task:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+          description: Уникальный идентификатор задачи.
+          example: 1
+        title:
+          type: string
+          description: Заголовок задачи.
+          example: "Реализовать API"
+        description:
+          type: string
+          description: Подробное описание задачи.
+          example: "Создать спецификацию OpenAPI для проекта"
+        status:
+          type: string
+          description: Текущий статус задачи.
+          enum: [new, in_progress, done]
+          example: "in_progress"
+        createdAt:
+          type: string
+          format: date-time
+          description: Дата и время создания задачи.
+        updatedAt:
+          type: string
+          format: date-time
+          description: Дата и время последнего обновления.
+
+    Error:
+      type: object
+      properties:
+        error:
+          type: string
+          description: Сообщение об ошибке.
+          example: "Задача не найдена"
+
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+      description: Для доступа к защищенным эндпоинтам необходим Bearer токен.
+

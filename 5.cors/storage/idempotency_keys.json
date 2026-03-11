@@ -1,0 +1,41 @@
+{
+    "a1b2c3d4-e5f6-7890-1234-567890abcdef1": {
+        "request_hash": "bdeda3d25b332061f30bb6273848fa23",
+        "response": {
+            "code": 201,
+            "body": {
+                "id": 1772835883,
+                "createdAt": "2026-03-06T22:24:43+0000",
+                "title": "\u0422\u0435\u0441\u0442 \u0438\u0434\u0435\u043c\u043f\u043e\u0442\u0435\u043d\u0442\u043d\u043e\u0441\u0442\u044c",
+                "description": null,
+                "status": "new"
+            }
+        }
+    },
+    "a1b2c3d4-e5f6-7890-1234-567890abcdef122": {
+        "request_hash": "bdeda3d25b332061f30bb6273848fa23",
+        "response": {
+            "code": 201,
+            "body": {
+                "id": 1772836116,
+                "createdAt": "2026-03-06T22:28:36+0000",
+                "title": "\u0422\u0435\u0441\u0442 \u0438\u0434\u0435\u043c\u043f\u043e\u0442\u0435\u043d\u0442\u043d\u043e\u0441\u0442\u044c",
+                "description": null,
+                "status": "new"
+            }
+        }
+    },
+    "a1b2c3d4-e5f6-7890-1234-567890abcdef12222": {
+        "request_hash": "39b3a2dba02e063faab826474144c3ce",
+        "response": {
+            "code": 201,
+            "body": {
+                "id": 1772836241,
+                "createdAt": "2026-03-06T22:30:41+0000",
+                "title": "\u0422\u0435\u0441\u0442 \u0438\u0434\u0435\u043c\u043f\u043e\u0442\u0435\u043d\u0442\u043d\u043e\u0441\u0442\u044c \u0417\u0430\u043f\u0440\u043e\u0441 2",
+                "description": null,
+                "status": "new"
+            }
+        }
+    }
+}

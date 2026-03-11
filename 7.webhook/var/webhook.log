@@ -1,0 +1,6 @@
+[2026-03-12 00:30:16] Получен веб-хук: {"taskId":1772752560,"status":"done","occurredAt":"2026-03-12T00:30:16+0300"}
+[2026-03-12 00:30:58] Неожиданный ответ от веб-хука. URL: http://webhook.local/webhook-receiver1, Ответ: {"status_code":404,"reason_phrase":"Not Found"}
+[2026-03-12 00:32:04] Неожиданный ответ от веб-хука. URL: http://webhook.local/webhook-receiver1, Ответ: {"status_code":404,"reason_phrase":"Not Found"}
+[2026-03-12 00:32:23] Неожиданный ответ от веб-хука. URL: http://webhook.local/webhook-receiver1, Ответ: {"status_code":404,"reason_phrase":"Not Found"}
+[2026-03-12 00:34:57] Неожиданный ответ от веб-хука. URL: http://webhook.local/webhook-receiver1, Ответ: {"status_code":404,"reason_phrase":"Not Found"}
+[2026-03-12 00:34:57] Веб-хук не удалось отправить после 3 попыток. Задача отменена. Данные: {"taskId":1772752560,"status":"done","occurredAt":"2026-03-12T00:30:58+0300"}
