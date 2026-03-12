@@ -1,0 +1,12 @@
+[
+    {
+        "url": "http:\/\/webhook.local\/webhook-receiver1",
+        "payload": {
+            "taskId": "a88274c3-a8a2-4f65-aebd-a3d1b93648ab",
+            "status": "done",
+            "occurredAt": "2026-03-12T20:59:53+0300"
+        },
+        "attempts": 3,
+        "next_attempt_at": 1773338414
+    }
+]
